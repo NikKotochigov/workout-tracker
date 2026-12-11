@@ -1,0 +1,13 @@
+---
+description: Правила разработки бэкенда NestJS в apps/api
+globs: apps/api/**
+alwaysApply: false
+---
+- Новый функционал оформляй отдельным модулем по образцу `apps/api/src/health` (module + controller + service + spec) и подключай в `AppModule`.
+- Контроллер оставляй тонким: разбор входа, вызов сервиса, возврат результата. Бизнес-логику держи в сервисах.
+- Зависимости прокидывай через DI в конструктор, не создавай сервисы через `new`.
+- Приложение работает на `@nestjs/platform-fastify`: используй типы и API `fastify`, не `express`.
+- Входные и выходные контракты (zod-схемы и типы) бери из `@workout/shared`, не дублируй их локально.
+- Ошибки отдавай через стандартные исключения `@nestjs/common` (`BadRequestException`, `NotFoundException` и т.д.).
+- Конфигурацию и секреты читай из переменных окружения, не хардкодь в коде.
+- После изменений прогоняй `pnpm --filter @workout/api run lint`, `pnpm --filter @workout/api exec tsc -p tsconfig.json --noEmit` и `pnpm --filter @workout/api run test`.

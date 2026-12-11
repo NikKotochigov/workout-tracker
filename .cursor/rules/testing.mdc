@@ -1,0 +1,12 @@
+---
+description: Правила написания тестов на Vitest в монорепозитории
+globs: "**/*.test.ts, **/*.test.tsx, **/*.spec.ts"
+alwaysApply: false
+---
+- Во всех пакетах используется Vitest, тесты лежат рядом с тестируемым кодом.
+- Повторяй стиль существующих файлов:
+  - `packages/shared`: `*.test.ts` — проверка zod-схем на валидных и невалидных входах (`packages/shared/src/health.test.ts`).
+  - `apps/api`: `*.spec.ts` — сборка модуля через `Test.createTestingModule` из `@nestjs/testing` (`apps/api/src/health/health.controller.spec.ts`).
+  - `apps/web`: `*.test.ts` / `*.test.tsx` (`apps/web/src/api/health.test.ts`).
+- Тестируй поведение и граничные случаи, а не внутренние детали реализации.
+- Не правь продакшен-код «под тест», если задача была только дописать тесты.

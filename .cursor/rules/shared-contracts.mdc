@@ -1,0 +1,10 @@
+---
+description: Правила работы с общими контрактами и zod-схемами в packages/shared
+globs: packages/shared/**
+alwaysApply: false
+---
+- Все общие DTO, схемы валидации и типы живут здесь и реэкспортируются из `packages/shared/src/index.ts` (ориентир — `packages/shared/src/health.ts`).
+- Типы выводи из схем через `z.infer<typeof ...>`, не дублируй интерфейсы руками рядом со схемой.
+- Меняй контракт сначала в `packages/shared`, а уже потом адаптируй `apps/api` и `apps/web`. По возможности сохраняй обратную совместимость.
+- На каждую новую схему пиши тесты в `*.test.ts` на валидные и невалидные данные (пример — `packages/shared/src/health.test.ts`).
+- После изменений пересобери пакет: `pnpm --filter @workout/shared run build`, и прогони `lint` и `test`.
